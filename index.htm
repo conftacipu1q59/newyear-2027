@@ -2188,7 +2188,7 @@
         title: 'إلى حبيبتي وخطيبتي ربروبه، سعدي وسعد أيامي ❤️',
         paragraphs: [
           'مع أول يوم في السنة الجديدة، ودي تعرفين إنك مو بس جزء من أيامي، إنتي أحلى ما فيها، ومن أجمل النعم اللي رزقني الله فيها. وجودك يعطي لعمري طعم ثاني، ويخلي أبسط يوم معك يسوى الدنيا',
-          'ضحكاتنا، سوالفنا، مواقفنا، وحتى سكوتنا، كلها محفوظة بقلبي. ما أتذكر لحظة جمعتنا إلا وابتسمت، وما أتخيل أيامي الجاية إلا وإنتي فيها
+          'ضحكاتنا، سوالفنا، مواقفنا، وحتى سكوتنا، كلها محفوظة بقلبي. ما أتذكر لحظة جمعتنا إلا وابتسمت، وما أتخيل أيامي الجاية إلا وإنتي فيها',
           'وأمنيتي هالسنة إن الله يتمم لنا على خير، ويجمعنا في بيت واحد، وتكونين حلالي ورفيقة عمري. أبي تكبر محبتنا يوم ورا يوم، وما يفرقنا زعل ولا ظرف، ونعيش ذكريات أحلى من كل اللي راح',
         ],
         closing: 'كل عام وأنتي حبيبتي، وكل عام وأنا أحبك أكثر من العام اللي قبله، وكل عام وأنتي أجمل حكاية في عمري ❤️',
@@ -2343,22 +2343,22 @@
 
       const delayScale = prefersReducedMotion ? 0 : 1;
 
-      // 2. Top flap opens with 3D rotateX(180deg)
+      // 2. Open the top flap fully before moving it behind the letter.
       setTimeout(() => {
         bigEnvelope.classList.add('flap-open');
       }, 260 * delayScale);
 
-      // Push flap behind rising letter midway through flip
+      // The flap transition is 950ms; wait for it to finish before changing its layer.
       setTimeout(() => {
         bigEnvelope.classList.add('flap-behind');
-      }, 640 * delayScale);
+      }, 1210 * delayScale);
 
-      // 3. Cream 2027 letter rises out of the pocket
+      // Lift the letter only after the flap is safely behind the envelope.
       setTimeout(() => {
         bigEnvelope.classList.add('opened');
-      }, 760 * delayScale);
+      }, 1320 * delayScale);
 
-      // 4. After ~2s, fade out Screen 2, start falling petals, morph paper into letter card
+      // Let the 1250ms letter rise finish before beginning the paper morph.
       setTimeout(() => {
         bigEnvelopeStage.classList.add('fade-out');
         startPetals();
@@ -2369,7 +2369,7 @@
             morphSheet.classList.add('expand');
           });
         });
-      }, 2350 * delayScale);
+      }, 2600 * delayScale);
 
       setTimeout(() => {
         screen2.classList.add('hidden');
@@ -2379,11 +2379,11 @@
         letterCard.classList.add('shown');
         morphSheet.classList.add('fade');
         revealLetterSequence();
-      }, 3150 * delayScale);
+      }, 3400 * delayScale);
 
       setTimeout(() => {
         morphSheet.style.display = 'none';
-      }, 3850 * delayScale);
+      }, 4100 * delayScale);
     });
 
     function revealLetterSequence() {
@@ -3153,3 +3153,5 @@
   </script>
 </body>
 </html>
+
+
